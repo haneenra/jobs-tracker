@@ -1,0 +1,250 @@
+ 
+ 
+ 
+   South-West DAMA Occupation List - updated August 2024 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+141999 Accommodation and Hospitality Managers nec 2 NO YES 55 VETASSESS 
+423111 Aged or Disabled Carer 4 YES YES 55 VETASSESS 
+721111 Agricultural and Horticultural Mobile Plant Operator 4 YES YES 55 VETASSESS 
+721911 Aircraft Baggage Handler and Airline Ground Crew 4 YES YES 55 VETASSESS 
+311211 Anaesthetic Technician 2 NO NO 55 VETASSESS 
+121111 Aquaculture Farmer 1 NO NO 55 VETASSESS 
+842111* Aquaculture Worker 5 YES YES 50 VETASSESS 
+232111 Architect 1 NO NO 55 AACA 
+899412 Autoglazier 4 YES YES 55 TRA 
+321111 Automotive Electrician 3 YES YES 55 TRA 
+721212 Backhoe Operator 4 YES YES 55 VETASSESS 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+351111 Baker 3 YES YES 55 TRA 
+070499 Bar Attendant (Supervisor) 4 NO YES 55 VETASSESS 
+431112 Barista 4 YES YES 55 VETASSESS 
+842311* Beef Cattle Farm Worker 4 YES YES 55 VETASSESS 
+312113 Building Inspector 2 NO NO 55 VETASSESS 
+141111 Café or Restaurant Manager 2 NO YES 55 VETASSESS 
+351311 Chef 2 YES NO 55 TRA 
+421111 Child Care Group Leader 2 NO YES 55 ACECQA 
+421111 Child Care Worker 3 NO YES 55 ACECQA 
+233211 Civil Engineer 1 NO NO 55 Engineers Australia 
+312211 Civil Engineering Draftsperson 2 NO NO 55 VETASSESS 
+312212 Civil Engineering Technician 2 NO NO 55 VETASSESS 
+272311 Clinical Psychologist 1 NO NO 55 APS 
+811411 Commercial Housekeeper 5 YES YES 50 VETASSESS 
+411711 Community Worker 2 NO YES 55 ACWA 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+821211 Concreter 5 YES YES 50 VETASSESS 
+133111 Construction Project Manager 1 NO NO 55 VETASSESS 
+351411 Cook 3 YES YES 55 TRA 
+842299 Crop Farm Workers NEC 5 YES YES 50 VETASSESS 
+842313* Dairy Cattle Farm Worker 5 YES YES 50 VETASSESS 
+831114 Dairy Products Maker 5 YES YES 50 VETASSESS 
+321212 Diesel Motor Mechanic 3 YES YES 55 TRA 
+251111 Dietician 1 NO NO 55 DAA 
+411712 Disabilities Services Officer  2 NO YES 55 ACWA 
+399911 Diver 3 YES NO 55 VETASSESS 
+712211 Driller 4 YES NO 55 VETASSESS 
+241111 Early Childhood Teacher (Pre-Primary School Teacher) 1 NO NO 55 ACECQA 
+721211 Earthmoving Plant Operator (General) 4 YES NO 55 VETASSESS 
+253912 Emergency Medicine Specialist 1 NO NO 55 MedBA 
+411411 Enrolled Nurse 2 NO YES 55 ANMAC 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+251311 Environmental Health Officer 1 NO NO 55 VETASSESS 
+721214 Excavator Operator 4 YES NO 55 VETASSESS 
+411713 Family Support Worker 2 NO YES 55 ACWA 
+842212* Fruit Farm Worker 5 YES YES 50 VETASSESS 
+842213* Fruit Picker 5 YES YES 50 VETASSESS 
+399212 Gas or Petroleum Operator 3 YES NO 55 TRA 
+253111 General Practitioner 1 NO NO 55 MedBA 
+333111 Glazier 3 YES NO 55 TRA 
+391111 Hairdresser 3 YES NO 55 TRA 
+899311 Handyperson 5 YES YES 50 VETASSESS 
+251511 Hospital Pharmacist 1 NO NO 55 APharmC 
+431999 Hospitality Workers nec 5 YES YES 50 VETASSESS 
+149999 Hospitality, Retail and Service Managers nec 2 NO YES 55 VETASSESS 
+141311 Hotel or Motel Manager 2 NO YES 55 VETASSESS 
+431411 Hotel Service Manager 3 NO YES 55 VETASSESS 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+135112 ICT Project Manager 1 NO YES 55 ACS 
+711211 Industrial Spraypainter 4 YES YES 55 VETASSESS 
+541211 Information Officer 4 NO YES 55 VETASSESS 
+362711* Landscape Gardener 3 YES NO 55 TRA 
+721216 Loader Operator 4 YES NO 55 VETASSESS 
+721112 Logging Plant Operator 4 YES YES 55 VETASSESS 
+312911 Maintenance Planner 2 NO NO 55 VETASSESS 
+251211 Medical Diagnostic Radiographer 1 NO NO 55 ASMIRT 
+253999 Medical Practitioners NEC 1 NO NO 55 MedBA 
+322311 Metal Fabricator 3 YES NO 55 TRA 
+312912 Metallurgical or Materials Technician 2 NO NO 55 VETASSESS 
+254111 Midwife 1 NO NO 55 ANMAC 
+321211 Motor Mechanic (General) 3 YES YES 55 TRA 
+899411 Motor Vehicle Parts and Accessories Fitter (General) 4 YES YES 55 VETASSESS 
+321213 Motorcycle Mechanic 3 YES YES 55 TRA 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+842215* Mushroom Picker 5 YES YES 50 VETASSESS 
+254411 Nurse Practitioner 1 NO NO 55 ANMAC 
+423312 Nursing support Worker 4 YES YES 55 ANMAC 
+842216* Nut Farm Worker 5 YES YES 50 VETASSESS 
+312611 Occupational Health and Safety Inspector 3 NO YES 55 VETASSESS 
+252411 Occupational Therapist 1 NO YES 55 OTC 
+452215 Outdoor Adventure Instructor 3 YES YES 55 VETASSESS 
+324111 Panelbeater 3 YES YES 55 TRA 
+351112 Pastrycook 3 YES YES 55 TRA 
+821511 Paving and Surface Labourer 5 YES YES 50 VETASSESS 
+252511 Physiotherapist 1 NO NO 55 APC 
+322312 Pressure Welder 3 YES NO 55 TRA 
+839312 Product Grader 4 YES NO 55 VETASSESS 
+233513 Production or Plant Engineer 1 NO NO 55 Engineers Australia 
+542111 Receptionist (General) 4 NO YES 55 VETASSESS 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+254412 Registered Nurse (Aged Care) 1 NO NO 55 ANMAC 
+254413 Registered Nurse (Child and Family Health) 1 NO NO 55 ANMAC 
+254414 Registered Nurse (Community Health) 1 NO NO 55 ANMAC 
+254415 Registered Nurse (Critical Care and Emergency) 1 NO NO 55 ANMAC 
+254416 Registered Nurse (Developmental Disability) 1 NO NO 55 ANMAC 
+254417 Registered Nurse (Disability and Rehabilitation) 1 NO NO 55 ANMAC 
+254421 Registered Nurse (Medical Practice) 1 NO NO 55 ANMAC 
+254418 Registered Nurse (Medical) 1 NO NO 55 ANMAC 
+254422 Registered Nurse (Mental Health) 1 NO NO 55 ANMAC 
+254425 Registered Nurse (Paediatrics) 1 NO NO 55 ANMAC 
+254423 Registered Nurse (Perioperative) 1 NO NO 55 ANMAC 
+254424 Registered Nurse (Surgical) 1 NO NO 55 ANMAC 
+254499 Registered Nurses nec 1 NO NO 55 ANMAC 
+411715 Residential Care Officer 2 YES YES 55 ACWA 
+621511 Retail Supervisor 4 NO YES 55 VETASSESS 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+711516 Rubber Production Machine Operator 4 YES YES 55 VETASSESS 
+711913 Sand Blaster 4 YES YES 55 VETASSESS 
+839412 Sawmill or Timber Yard Worker 5 YES YES 50 VETASSESS 
+831313 Seafood Process Worker 5 YES YES 50 VETASSESS 
+399611 Signwriter 3 YES YES 55 TRA 
+321214 Small Engine Mechanic 3 YES NO 55 TRA 
+272511 Social Worker 1 NO NO 55 AASW 
+251214 Sonographer 1 NO NO 55 ASMIRT 
+252712 Speech Pathologist 1 NO NO 55 SPA 
+821713 Steel Fixer 4 YES YES 55 VETASSESS 
+821714 Structural Steel Erector 4 YES YES 55 VETASSESS 
+233215 Transport Engineer 1 NO NO 55 Engineers Australia 
+733111 Truck Driver (General) 4 YES YES 55 VETASSESS 
+899415 Tyre Fitter 4 YES YES 55 VETASSESS 
+232611 Urban and Regional Planner 1 NO NO 55 VETASSESS 
+ 
+ANZSCO or 6-
+digit Code 
+Occupation ANZSCO 
+Skill 
+Level 
+English 
+Concession? 
+TSMIT 
+Concession? 
+Age 
+Concession? 
+Skills Assessing Authority 
+842218* Vegetable Farm Worker 5 YES YES 50 VETASSESS 
+842221* Vegetable Picker 5 YES YES 50 VETASSESS 
+363117 Vineyard Supervisor 3 YES NO 55 VETASSESS 
+842222* Vineyard Worker 5 YES YES 50 VETASSESS 
+431511 Waiter 4 YES YES 55 VETASSESS 
+070499 Waiter (Supervisor) 4 NO YES 55 VETASSESS 
+333411 Wall and Floor Tiler 3 YES NO 55 TRA 
+322313 Welder (First Class) 3 YES NO 55 TRA 
+272613 Welfare Worker 1 NO YES 55 ACWA 
+234213 Wine Maker 1 NO NO 55 VETASSESS 
+411716 Youth Worker 2 NO YES 55 ACWA 
+ 
+*ANZSCO code updated since 2022 

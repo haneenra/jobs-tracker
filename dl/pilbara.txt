@@ -1,0 +1,155 @@
+ 
+ 
+PILBARA DAMA OCCUPATION AND CONCESSION LIST 
+December 2024 
+ANZSCO 
+Code Occupation Skill Level English Language Concession Age Concession SESR PR Pathway TSMIT/CSIT Concession 
+411511 Aboriginal and Torres Strait Islander Health Worker 2 NO 55 YES NO 
+141999 Accommodation and Hospitality Manager 2 NO 55 YES NO 
+221111 Accountant 1 NO 55 YES NO 
+551111 Accounts Clerk 4 YES 55 YES YES 
+423111 Aged or Disabled Carer 4 NO 55 YES YES 
+721111 Agricultural and Horticultural Mobile Plant Operator 4 YES 55 YES YES 
+342111 Airconditioning and Refrigeration Mechanic 3 YES 55 YES YES 
+721911 Aircraft Baggage Handler and Airline Ground Crew 4 YES 55 YES YES 
+442211 Alarm, Security or Surveillance Monitor 5 YES 50 YES YES 
+362212 Arborist 2 YES 55 YES NO 
+212111 Artistic Director 1 NO 55 YES NO 
+899412 Autoglazier 4 YES 55 YES YES 
+721212 Backhoe Operator 4 YES 55 YES YES 
+351111 Baker 3 YES 55 YES YES 
+070499 Bar Attendant (Supervisor) 4 YES 55 YES YES 
+451111 Beauty Therapist 3 YES 55 YES YES 
+842311 Beef Cattle Farm Worker 4 YES 55 YES YES 
+121312 Beef Cattle Farmer 1 NO 55 YES NO 
+121711 Broadacre Crop and Livestock Farmer 1 NO 55 YES NO 
+731211 Bus Driver 4 YES 55 YES YES 
+342311 Business Machine Mechanic 3 NO 55 YES YES 
+351211 Butcher or Smallgoods Maker    3 YES 55 YES YES 
+141111 Café/Restaurant Manager 2 NO 55 YES NO 
+811111 Car Detailer 5 YES 50 YES YES 
+331211 Carpenter and Joiner 3 YES 55 YES YES 
+811611 Carpet Cleaner 4 YES 55 YES YES 
+351311 Chef 2 YES 55 YES NO 
+399211 Chemical Plant Operator 3 YES 55 YES YES 
+311411 Chemistry Technician 2 NO 55 YES NO 
+111111 Chief Executive Officer 1 NO 55 YES NO 
+134111 Child Care Centre Manager 1 NO 55 YES NO 
+421111 Child Care Group Leader 2 NO 55 YES NO 
+421111 Child Care Worker 3 YES 55 YES YES 
+
+ 
+ 
+ANZSCO 
+Code Occupation Skill Level English Language Concession Age Concession SESR PR Pathway TSMIT/CSIT Concession 
+233211 Civil Engineers 1 NO 55 YES NO 
+272311 Clinical Psychologist 1 NO 55 YES NO 
+811211 Commercial Cleaner 5 YES 50 YES YES 
+272611 Community Arts Worker 1 NO 55 YES NO 
+821211 Concreter 5 YES 50 YES YES 
+149311 Conference and Event Organiser 2 NO 55 YES NO 
+511111 Contract Administrator 2 NO 55 YES NO 
+351411 Cook 3 YES 55 YES YES 
+111211 Corporate General Manager 1 NO 55 YES NO 
+712111 Crane, Hoist or Lift Operator 4 YES 55 YES YES 
+842299 Crop Farm Workers nec. 5 YES 50 YES YES 
+442213 Crowd Controller 4 YES 55 YES YES 
+423211 Dental Assistant 4 NO 55 YES YES 
+252312 Dentist 1 NO 55 YES NO 
+811311 Domestic Cleaner 5 YES 50 YES YES 
+311412 Earth Science Technician 2 NO 55 YES NO 
+721211 Earthmoving Plant Operator 4 YES 55 YES YES 
+233311 Electrical Engineer 1 NO 55 YES NO 
+312311 Electrical Engineering Draftsperson 2 NO 55 YES NO 
+899914 Electrical or Telecommunications Trades Assistant 5 YES 50 YES YES 
+341111 Electrician 3 YES 55 YES YES 
+721214 Excavator Operator 4 YES 55 YES YES 
+323211 Fitter (General) 3 YES 55 YES YES 
+842212 Fruit Farm Worker 5 YES 50 YES YES 
+842213 Fruit Picker 5 YES 50 YES YES 
+362211 Gardener (General) 3 YES 55 YES YES 
+334114 Gasfitter 3 YES 55 YES YES 
+253111 General Practitioner 1 NO 55 YES NO 
+842214 Grain, Oilseed, Pulse and Pasture Farm Worker 4 YES 55 YES YES 
+391111 Hairdresser 3 YES 55 YES YES 
+363114 Horticultural Supervisor or Specialist 3 YES 55 YES YES 
+149999 Hospitality, Retail and Service Manager 2 NO 55 YES NO 
+141311 Hotel/Motel Manager 2 NO 55 YES NO 
+223111 Human Resource Advisor 1 NO 55 YES NO 
+135112 ICT Project Manager 1 NO 55 YES NO 
+263212 ICT Support Engineer 1 YES 55 YES NO 
+133311 Importer or Exporter 1 NO 55 YES NO 
+362711 Landscape Gardener 3 YES 55 YES YES 
+121399 Livestock Farmers 1 NO 55 YES NO 
+721216 Loader Operator 4 YES 55 YES YES 
+233512 Mechanical Engineer 1 NO 55 YES NO 
+322311 Metal Fabricator 3 YES 55 YES YES 
+323214 Metal Machinist (First Class) 3 YES 55 YES YES 
+254111 Midwife 1 NO 55 YES NO 
+121323 Mixed Cattle and Sheep Farmer 1 NO 55 YES NO 
+ 
+ 
+ANZSCO 
+Code Occupation Skill Level English Language Concession Age Concession SESR PR Pathway TSMIT/CSIT Concession 
+121799 Mixed Production Farmers nec. 1 NO 55 YES NO 
+321211 Motor Mechanic (General) 3 YES 55 YES YES 
+621312 Motor Vehicle Parts Interpreter/Automotive Parts Salesperson 4 YES 55 YES YES 
+899411 Motor Vehicle Parts and Accessories Fitter (General) 4 YES 55 YES YES 
+254211 Nurse Educator 1 NO 55 YES NO 
+254311 Nurse Manager 1 NO 55 YES NO 
+842216 Nut Farm Worker 5 YES 50 YES YES 
+251312 Occupational Health and Safety Adviser 1 NO 55 YES NO 
+252411 Occupational Therapist 1 NO 55 YES NO 
+512111 Office Manager 2 NO 55 YES NO 
+251411 Optometrist 1 NO 55 YES NO 
+421114 Out of School Hours Care Worker 3 YES 55 YES YES 
+324111 Panel Beater 3 YES 55 YES YES 
+351112 Pastry Cook 3 YES 55 YES YES 
+843411 Pest Control Technician 4 YES 55 YES YES 
+252511 Physiotherapist 1 NO 55 YES NO 
+334116 Plumber (General) 3 YES 55 YES YES 
+070499 Positive Behaviour Support Practitioner 1 NO 55 YES NO 
+511112 Program or Project Administrator 2 NO 55 YES NO 
+612112 Property Manager 3 NO 55 YES YES 
+542111 Receptionist (General) 4 NO 55 YES YES 
+254413 Registered Nurse (Child and Family Health) 1 NO 55 YES NO 
+254414 Registered Nurse (Community Health) 1 NO 55 YES NO 
+254415 Registered Nurse (Critical Care and Emergency) 1 NO 55 YES NO 
+254418 Registered Nurse (Medical) 1 NO 55 YES NO 
+254421 Registered Nurse (Medical Practice) 1 NO 55 YES NO 
+254423 Registered Nurse (Peri-Operative) 1 NO 55 YES NO 
+254499 Registered Nurses nec 1 NO 55 YES NO 
+142111 Retail Manager 2 NO 55 YES NO 
+251513 Retail Pharmacist 1 NO 55 YES NO 
+621511 Retail Supervisor 4 NO 55 YES NO 
+899923 Road Traffic Controller 5 YES 50 YES YES 
+711516 Rubber Production Machine Operator/Rubber Belt Splicer 4 YES 55 YES YES 
+131112 Sales and Marketing Manager 1 NO 55 YES NO 
+711913 Sand Blaster 4 YES 55 YES YES 
+821712 Scaffolder 4 YES 55 YES YES 
+442217 Security Officer 4 YES 55 YES YES 
+442299 Security Officers and Guards nec 5 YES 50 YES YES 
+363199 Senior Aquaculture, Crop and Forestry Workers nec 3 YES 55 YES YES 
+363211 Senior Beef Cattle Station Worker 3 YES 55 YES YES 
+363115 Senior Broadacre Crop and Livestock Farm Worker 3 YES 55 YES YES 
+322211 Sheet Metal Trade Worker 3 YES 55 YES YES 
+272511 Social Worker 1 NO 55 YES NO 
+252712 Speech Pathologist 1 NO 55 YES NO 
+821713 Steel Fixer 4 YES 55 YES YES 
+ 
+ 
+ANZSCO 
+Code Occupation Skill Level English Language Concession Age Concession SESR PR Pathway TSMIT/CSIT Concession 
+233214 Structural Engineer 1 NO 55 YES NO 
+233215 Transport Engineer 1 NO 55 YES NO 
+733111 Truck Driver 4 YES 55 YES YES 
+899415 Tyre Fitter 4 YES 55 YES YES 
+842218 Vegetable Farm Worker 5 YES 50 YES YES 
+842221 Vegetable Picker 5 YES 50 YES YES 
+324311 Vehicle Painter 3 YES 55 YES YES 
+242211 Vocational Education Teacher (Workplace Trainer & Assessor 1 NO 55 YES NO 
+431511 Waiter 4 YES 55 YES YES 
+712921 Water Filter Technician (Water Plant Operator) 4 YES 55 YES YES 
+133312 Wholesaler 1 NO 55 YES NO 
+811612 Window Cleaner 5 YES 50 YES YES 
+ 
