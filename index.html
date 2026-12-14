@@ -1,669 +1,258 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>وظائف سالمي أوليد — Job Tracker</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>وظائف سالمي وليد</title>
+<style>
+:root{
+  --ink:#1f1b2e; --muted:#6b6880; --line:#e6e3f0; --bg:#f4f2fa; --card:#fff;
+  --brand:#5b4bc4; --brand-dark:#43369a; --brand-soft:#ece9fb;
+  --green:#1f8a4c; --green-soft:#e4f5ea; --blue:#1d63c4; --blue-soft:#e5effc;
+  --red:#c0392b; --red-soft:#fdeceb; --amber:#a35c00; --amber-soft:#fff1dc; --grey-soft:#eeedf2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Geeza Pro","Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:26px 16px 22px;text-align:center}
+header h1{font-size:1.6rem;font-weight:800}
+header p{opacity:.92;font-size:.95rem;margin-top:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px 60px}
 
-        body {
-            font-family: 'Segoe UI', 'Noto Naskh Arabic', system-ui, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            color: #333;
-        }
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;cursor:pointer;text-align:center;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tab b{font-size:1.15rem;line-height:1.2}
+.tab span{font-size:.78rem;color:var(--muted);font-weight:600}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab[aria-selected="true"] span{color:#fff}
+.tab:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:6px 0 4px}
+.filters input,.filters select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.hint{font-size:.85rem;color:var(--muted);margin:8px 2px 10px}
 
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 30px;
-            text-align: center;
-        }
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;border-inline-start:5px solid transparent}
+.card.is-new1{border-inline-start-color:var(--red)}
+.card.is-new7{border-inline-start-color:#e8912d}
+.card.is-closed{opacity:.6}
+.card h2{font-size:1.05rem;font-weight:700;unicode-bidi:plaintext;text-align:right}
+.card .co{font-weight:600;color:#3a3650;unicode-bidi:plaintext;text-align:right}
+.card .loc{color:var(--muted);font-size:.9rem;unicode-bidi:plaintext;text-align:right}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.badge{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--grey-soft);color:#4a4760;white-space:nowrap}
+.b-country{background:var(--blue-soft);color:var(--blue)}
+.b-type{background:var(--brand-soft);color:var(--brand-dark)}
+.b-new1{background:var(--red-soft);color:var(--red)}
+.b-new7{background:var(--amber-soft);color:var(--amber)}
+.b-close{background:var(--amber-soft);color:var(--amber)}
+.b-closed{background:var(--grey-soft);color:#777}
+.b-done{background:var(--green-soft);color:var(--green)}
 
-        header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;text-align:center}
+.btn-cv{background:var(--blue-soft);color:var(--blue);border-color:#c9dcf7}
+.btn-apply{background:var(--brand);color:#fff}
+.btn-done{background:var(--green);color:#fff}
+.btn-undo{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn small{font-weight:600;opacity:.85}
 
-        header p {
-            font-size: 1.1em;
-            opacity: 0.95;
-        }
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--brand-dark);font-weight:700;font-size:.9rem;padding:4px 0}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:8px;font-size:.9rem}
+.dl dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.dl dd{unicode-bidi:plaintext;text-align:right;overflow-wrap:anywhere}
+.dl a{color:var(--blue)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
 
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            padding: 20px 30px;
-            background: #f8f9fa;
-            border-bottom: 1px solid #e0e0e0;
-        }
+.toast{position:fixed;inset-inline:12px;bottom:14px;margin:0 auto;max-width:460px;background:#1f1b2e;color:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:10}
+.toast[hidden]{display:none}
+.toast button{background:transparent;border:1px solid #fff;color:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:700;min-height:36px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
 
-        .stat-box {
-            text-align: center;
-            padding: 15px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .stat-box .number {
-            font-size: 2em;
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 5px;
-        }
-
-        .stat-box .label {
-            font-size: 0.9em;
-            color: #666;
-        }
-
-        .controls {
-            padding: 25px 30px;
-            background: #f8f9fa;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .controls h3 {
-            margin-bottom: 15px;
-            color: #333;
-            font-size: 1em;
-        }
-
-        .filter-group {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        input[type="text"], select {
-            padding: 10px 12px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 0.95em;
-            font-family: inherit;
-            background: white;
-            color: #333;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus, select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
-        }
-
-        .buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.95em;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #5568d3;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-secondary {
-            background: #e0e0e0;
-            color: #333;
-        }
-
-        .btn-secondary:hover {
-            background: #d0d0d0;
-        }
-
-        .jobs-container {
-            padding: 30px;
-            max-height: 800px;
-            overflow-y: auto;
-        }
-
-        .jobs-container::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .jobs-container::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        .jobs-container::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 4px;
-        }
-
-        .jobs-container::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-
-        .job-card {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            padding: 0;
-            overflow: hidden;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .job-card:hover {
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
-            border-color: #667eea;
-        }
-
-        .job-header {
-            padding: 15px;
-            background: white;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .job-info h3 {
-            font-size: 1.1em;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .job-info p {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 3px;
-        }
-
-        .job-badges {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            font-weight: 500;
-        }
-
-        .badge-country {
-            background: #e3f2fd;
-            color: #1976d2;
-        }
-
-        .badge-type {
-            background: #f3e5f5;
-            color: #7b1fa2;
-        }
-
-        .badge-urgent {
-            background: #ffebee;
-            color: #c62828;
-        }
-
-        .job-details {
-            display: none;
-            padding: 15px;
-            background: #f8f9fa;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .job-details.show {
-            display: block;
-        }
-
-        .detail-row {
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .detail-row:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .detail-label {
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 4px;
-            font-size: 0.9em;
-        }
-
-        .detail-value {
-            color: #666;
-            font-size: 0.9em;
-            line-height: 1.6;
-            word-break: break-word;
-        }
-
-        .detail-value a {
-            color: #667eea;
-            text-decoration: none;
-        }
-
-        .detail-value a:hover {
-            text-decoration: underline;
-        }
-
-        .benefits {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .benefit-tag {
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8em;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .btn-apply {
-            flex: 1;
-            background: #4caf50;
-            color: white;
-            padding: 10px 15px;
-            border-radius: 6px;
-            text-decoration: none;
-            text-align: center;
-            font-weight: 500;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 0.9em;
-            display: inline-block;
-        }
-
-        .btn-apply:hover {
-            background: #45a049;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
-        }
-
-        .btn-apply:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-cv {
-            flex: 1;
-            background: #2196f3;
-            color: white;
-            padding: 10px 15px;
-            border-radius: 6px;
-            text-decoration: none;
-            text-align: center;
-            font-weight: 500;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 0.9em;
-            display: inline-block;
-        }
-
-        .btn-cv:hover {
-            background: #1976d2;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
-        }
-
-        .no-results {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-        }
-
-        .no-results p {
-            font-size: 1.1em;
-            margin-bottom: 10px;
-        }
-
-        .search-info {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        @media (max-width: 768px) {
-            header h1 { font-size: 1.8em; }
-            .job-header { grid-template-columns: 1fr; }
-            .filter-group { grid-template-columns: 1fr; }
-            .buttons { flex-direction: column; }
-            button { width: 100%; }
-        }
-
-        .toggle-icon {
-            color: #667eea;
-            font-weight: bold;
-            font-size: 1.2em;
-            transition: transform 0.3s;
-        }
-
-        .job-card.expanded .toggle-icon {
-            transform: rotate(180deg);
-        }
-
-        .deadline-warning {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 8px 12px;
-            margin-top: 10px;
-            border-radius: 4px;
-            font-size: 0.85em;
-            color: #856404;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: #666;
-        }
-
-        .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+@media (max-width:640px){
+  .filters{grid-template-columns:1fr 1fr}
+  .filters input{grid-column:1/-1}
+  .actions{grid-template-columns:1fr 1fr}
+  .actions .btn-done,.actions .btn-undo{grid-column:1/-1}
+  .tab span{font-size:.72rem}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🌍 وظائف سالمي أوليد</h1>
-            <p>Salmi Oualid Job Opportunities — International Waiter Positions</p>
-        </header>
+<header>
+  <h1>وظائف سالمي وليد</h1>
+  <p>وظائف نادل وخدمة طعام وشراب خارج المغرب — كل وظيفة مع السيفي المناسب لبلدها</p>
+</header>
 
-        <div class="stats">
-            <div class="stat-box">
-                <div class="number" id="totalJobs">-</div>
-                <div class="label">Total Jobs</div>
-            </div>
-            <div class="stat-box">
-                <div class="number" id="totalCountries">-</div>
-                <div class="label">Countries</div>
-            </div>
-            <div class="stat-box">
-                <div class="number" id="urgentCount">-</div>
-                <div class="label">Urgent (< 7 days)</div>
-            </div>
-            <div class="stat-box">
-                <div class="number" id="totalCompanies">-</div>
-                <div class="label">Companies</div>
-            </div>
-        </div>
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="قوائم الوظائف">
+    <button class="tab" role="tab" data-tab="todo" aria-selected="true"><b id="n-todo">0</b><span>لم أقدّم بعد</span></button>
+    <button class="tab" role="tab" data-tab="d1" aria-selected="false"><b id="n-d1">0</b><span>آخر 24 ساعة</span></button>
+    <button class="tab" role="tab" data-tab="d7" aria-selected="false"><b id="n-d7">0</b><span>آخر 7 أيام</span></button>
+    <button class="tab" role="tab" data-tab="done" aria-selected="false"><b id="n-done">0</b><span>تم التقديم</span></button>
+  </div>
 
-        <div class="controls">
-            <h3>🔍 البحث والفلترة</h3>
-            <div class="filter-group">
-                <input type="text" id="searchBox" placeholder="ابحث: اسم الوظيفة، الشركة، المدينة..." autocomplete="off">
-                <select id="countryFilter">
-                    <option value="">🌐 جميع الدول</option>
-                </select>
-                <select id="typeFilter">
-                    <option value="">📍 جميع الأنواع</option>
-                </select>
-            </div>
-            <div class="buttons">
-                <button class="btn-primary" onclick="filterJobs()">🔎 بحث</button>
-                <button class="btn-secondary" onclick="clearFilters()">⟲ إعادة تعيين</button>
-            </div>
-        </div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="ابحث: وظيفة، شركة، مدينة…" aria-label="بحث">
+    <select id="country" aria-label="الدولة"><option value="">كل الدول</option></select>
+    <select id="type" aria-label="نوع المكان"><option value="">كل الأنواع</option></select>
+  </div>
+  <p class="hint" id="hint"></p>
 
-        <div id="jobsContainer" class="jobs-container">
-            <div class="loading">
-                <div class="spinner"></div>
-                <p>جاري تحميل الوظائف...</p>
-            </div>
-        </div>
-    </div>
+  <main id="list" aria-live="polite"></main>
+  <footer id="foot"></footer>
+</div>
 
-    <script>
-        let jobs = [];
-        let filteredJobs = [];
+<div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-undo" type="button">تراجع</button></div>
 
-        // Load jobs data from JSON file
-        async function loadJobsData() {
-            try {
-                const response = await fetch('jobs_salmi_oualid.json');
-                if (!response.ok) throw new Error('Failed to load JSON');
-                jobs = await response.json();
-                initJobs();
-            } catch (error) {
-                console.error('Error loading data:', error);
-                document.getElementById('jobsContainer').innerHTML = '<div class="no-results"><p>❌ خطأ في تحميل الوظائف</p><p>تأكد من وجود ملف jobs_salmi_oualid.json في نفس المجلد</p></div>';
-            }
-        }
+<script>
+(function () {
+  'use strict';
+  var STORE = 'salmi_applied_v1';
+  var COUNTRY_AR = {UAE:'الإمارات',Qatar:'قطر','Saudi Arabia':'السعودية',Bahrain:'البحرين',Oman:'عُمان',Canada:'كندا',Australia:'أستراليا',Sweden:'السويد','Hong Kong':'هونغ كونغ','Cruise/Ship':'سفن وعبّارات',France:'فرنسا',Monaco:'موناكو',Spain:'إسبانيا',Portugal:'البرتغال',Italy:'إيطاليا',Germany:'ألمانيا',Austria:'النمسا',Switzerland:'سويسرا',Luxembourg:'لوكسمبورغ',Belgium:'بلجيكا',Netherlands:'هولندا',Malta:'مالطا',Cyprus:'قبرص',Greece:'اليونان',Croatia:'كرواتيا',UK:'بريطانيا'};
+  var TYPE_AR = {Hotel:'فندق',Resort:'منتجع','Cruise Ship':'سفينة سياحية',Ferry:'عبّارة',Yacht:'يخت',Other:'مطعم / أخرى'};
+  var CV_AR = {Canada:'كندا',Australia:'أستراليا',Sweden:'السويد',HongKong:'هونغ كونغ',Europe:'أوروبا',UAE:'الخليج والسفن'};
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var HINTS = {
+    todo: 'كل الوظائف التي لم تقدّم عليها بعد. اضغط «تم التقديم» بعد ما تقدّم لتنتقل الوظيفة إلى قائمتها.',
+    d1: 'وظائف نُشرت اليوم أو أمس. تظهر هنا فقط الوظائف المعروف تاريخ نشرها.',
+    d7: 'وظائف نُشرت خلال آخر 7 أيام، الأحدث أولاً. تظهر هنا فقط الوظائف المعروف تاريخ نشرها.',
+    done: 'الوظائف التي قدّمت عليها. إذا ضغطت بالغلط، اضغط «تراجع» لترجع الوظيفة إلى القائمة.'
+  };
 
-        // Initialize jobs display
-        function initJobs() {
-            filteredJobs = [...jobs];
+  var jobs = [], applied = {}, tab = 'todo', lastAction = null, toastTimer = null;
+  var now = new Date(); var TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var $ = function (id) { return document.getElementById(id); };
 
-            // Update stats
-            document.getElementById('totalJobs').textContent = jobs.length;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function parseDay(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function age(iso) { return Math.round((TODAY - parseDay(iso)) / 864e5); }
+  function fmt(iso) { var d = parseDay(iso); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function days(n) { return n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? n + ' أيام' : n + ' يوماً'; }
+  function todayIso() { return TODAY.getFullYear() + '-' + ('0' + (TODAY.getMonth() + 1)).slice(-2) + '-' + ('0' + TODAY.getDate()).slice(-2); }
 
-            const countries = [...new Set(jobs.map(j => j.country))].sort();
-            document.getElementById('totalCountries').textContent = countries.length;
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (v && typeof v === 'object') applied = v;
+      else {
+        var old = JSON.parse(localStorage.getItem('appliedJobs') || '[]');
+        old.forEach(function (id) { applied[id] = todayIso(); });
+      }
+    } catch (e) { applied = {}; }
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(applied)); } catch (e) {} }
 
-            const urgentJobs = jobs.filter(j => isUrgent(j.deadline));
-            document.getElementById('urgentCount').textContent = urgentJobs.length;
+  function isNew(j, n) { return !!j.posted && age(j.posted) >= 0 && age(j.posted) <= n; }
+  function inTab(j, t) {
+    var done = applied[j.jobID] !== undefined;
+    if (t === 'done') return done;
+    if (done) return false;
+    if (t === 'd1') return isNew(j, 1);
+    if (t === 'd7') return isNew(j, 7);
+    return true;
+  }
 
-            const companies = [...new Set(jobs.map(j => j.company))];
-            document.getElementById('totalCompanies').textContent = companies.length;
+  function card(j) {
+    var done = applied[j.jobID] !== undefined;
+    var n1 = isNew(j, 1), n7 = isNew(j, 7);
+    var left = j.closes ? -age(j.closes) : null;
+    var closed = left !== null && left < 0;
+    var b = '<span class="badge b-country">' + esc(COUNTRY_AR[j.country] || j.country) + '</span>' +
+            '<span class="badge b-type">' + esc(TYPE_AR[j.type] || j.type) + '</span>';
+    if (done) b += '<span class="badge b-done">قُدّم ' + esc(fmt(applied[j.jobID])) + '</span>';
+    if (j.posted) {
+      var a = age(j.posted), when = a === 0 ? 'نُشرت اليوم' : a === 1 ? 'نُشرت أمس' : 'نُشرت قبل ' + days(a);
+      b += '<span class="badge ' + (n1 ? 'b-new1' : n7 ? 'b-new7' : '') + '">' + (j.postedApprox ? 'تقريباً: ' : '') + when + '</span>';
+    }
+    if (left !== null) {
+      b += closed ? '<span class="badge b-closed">انتهى التقديم</span>'
+        : '<span class="badge' + (left <= 7 ? ' b-close' : '') + '">' + (left === 0 ? 'يغلق اليوم' : left === 1 ? 'يغلق غداً' : left <= 7 ? 'يغلق خلال ' + days(left) : 'يغلق ' + esc(fmt(j.closes))) + '</span>';
+    }
+    var cvKey = (j.cv || '').replace('CV_Salmi_Oualid_', '').replace('.docx', '');
+    var url = safeUrl(j.applicationLink);
+    var isSearch = /linkedin\.com\/jobs\/search|portal|search/i.test(url) && /linkedin\.com\/jobs\/search/i.test(url);
+    var act = '';
+    if (/^CV_Salmi_Oualid_[A-Za-z]+\.docx$/.test(j.cv || '')) act += '<a class="btn btn-cv" href="' + esc(j.cv) + '" download>تحميل السيفي <small>' + esc(CV_AR[cvKey] || cvKey) + '</small></a>';
+    if (url) act += '<a class="btn btn-apply" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (isSearch ? 'ابحث عنها في LinkedIn' : 'قدّم الآن') + '</a>';
+    act += done ? '<button type="button" class="btn btn-undo" data-undo="' + j.jobID + '">تراجع — لم أقدّم بعد</button>'
+                : '<button type="button" class="btn btn-done" data-done="' + j.jobID + '">تم التقديم ✓</button>';
+    var dl = '';
+    if (j.notes && j.notes !== '—') dl += '<dt>ملاحظات</dt><dd>' + rich(j.notes) + '</dd>';
+    if (j.benefits && j.benefits.length) dl += '<dt>المزايا</dt><dd>' + j.benefits.map(esc).join(' · ') + '</dd>';
+    if (j.posted) dl += '<dt>تاريخ النشر</dt><dd>' + (j.postedApprox ? 'تقريباً ' : '') + esc(fmt(j.posted)) + '</dd>';
+    if (j.closes) dl += '<dt>آخر موعد</dt><dd>' + esc(fmt(j.closes)) + '</dd>';
+    if (j.email && /^[^\s@<>"]+@[^\s@<>"]+$/.test(j.email)) dl += '<dt>البريد</dt><dd><a href="mailto:' + esc(j.email) + '">' + esc(j.email) + '</a></dd>';
+    if (j.source) dl += '<dt>المصدر</dt><dd>' + esc(j.source) + '</dd>';
+    dl += '<dt>السيفي</dt><dd>' + esc(j.cv) + '</dd>';
+    return '<article class="card' + (n1 ? ' is-new1' : n7 ? ' is-new7' : '') + (closed ? ' is-closed' : '') + '">' +
+      '<h2>' + esc(j.jobTitle) + '</h2><div class="co">' + esc(j.company) + '</div><div class="loc">' + esc(j.location) + '</div>' +
+      '<div class="badges">' + b + '</div><div class="actions">' + act + '</div>' +
+      '<details><summary>التفاصيل</summary><dl class="dl">' + dl + '</dl></details></article>';
+  }
 
-            // Populate country filter
-            const countrySelect = document.getElementById('countryFilter');
-            countries.forEach(country => {
-                const option = document.createElement('option');
-                option.value = country;
-                const count = jobs.filter(j => j.country === country).length;
-                option.textContent = country + ' (' + count + ')';
-                countrySelect.appendChild(option);
-            });
+  function render() {
+    var q = $('q').value.trim().toLowerCase(), c = $('country').value, t = $('type').value;
+    ['todo', 'd1', 'd7', 'done'].forEach(function (k) { $('n-' + k).textContent = jobs.filter(function (j) { return inTab(j, k); }).length; });
+    var rows = jobs.filter(function (j) {
+      if (!inTab(j, tab)) return false;
+      if (c && j.country !== c) return false;
+      if (t && j.type !== t) return false;
+      return !q || (j.jobTitle + ' ' + j.company + ' ' + j.location + ' ' + (COUNTRY_AR[j.country] || '') + ' ' + j.country).toLowerCase().indexOf(q) !== -1;
+    });
+    if (tab === 'd1' || tab === 'd7') rows.sort(function (a, b) { return a.posted < b.posted ? 1 : a.posted > b.posted ? -1 : a.jobID - b.jobID; });
+    if (tab === 'done') rows.sort(function (a, b) { return applied[a.jobID] < applied[b.jobID] ? 1 : applied[a.jobID] > applied[b.jobID] ? -1 : a.jobID - b.jobID; });
+    $('hint').textContent = HINTS[tab] + ' (' + rows.length + ' وظيفة)';
+    var emptyMsg = tab === 'done' ? 'لسا ما في وظائف مقدَّم عليها. بعد ما تقدّم على وظيفة اضغط «تم التقديم».' : 'لا توجد وظائف مطابقة هنا.';
+    $('list').innerHTML = rows.length ? rows.map(card).join('') : '<div class="empty">' + emptyMsg + '</div>';
+  }
 
-            // Populate type filter
-            const types = [...new Set(jobs.map(j => j.type))].sort();
-            const typeSelect = document.getElementById('typeFilter');
-            types.forEach(type => {
-                const option = document.createElement('option');
-                option.value = type;
-                const count = jobs.filter(j => j.type === type).length;
-                option.textContent = type + ' (' + count + ')';
-                typeSelect.appendChild(option);
-            });
+  function toast(msg, action) {
+    lastAction = action; $('toast-msg').textContent = msg; $('toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; }, 6000);
+  }
+  function setApplied(id, on) {
+    if (on) applied[id] = todayIso(); else delete applied[id];
+    save(); render();
+  }
 
-            renderJobs();
-        }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-done],[data-undo],[data-tab],#toast-undo');
+    if (!el) return;
+    if (el.id === 'toast-undo') { if (lastAction) setApplied(lastAction.id, !lastAction.on); $('toast').hidden = true; return; }
+    if (el.dataset.tab) {
+      tab = el.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-selected', String(b === el)); });
+      render(); window.scrollTo(0, 0); return;
+    }
+    var id = +(el.dataset.done || el.dataset.undo), on = !!el.dataset.done;
+    setApplied(id, on);
+    toast(on ? 'انتقلت الوظيفة إلى «تم التقديم»' : 'رجعت الوظيفة إلى «لم أقدّم بعد»', {id: id, on: on});
+  });
+  ['q', 'country', 'type'].forEach(function (id) { $(id).addEventListener('input', render); });
 
-        function isUrgent(deadline) {
-            if (!deadline) return false;
-            try {
-                const deadlineDate = new Date(deadline);
-                const today = new Date();
-                const daysLeft = Math.floor((deadlineDate - today) / (1000 * 60 * 60 * 24));
-                return daysLeft >= 0 && daysLeft <= 7;
-            } catch {
-                return false;
-            }
-        }
+  function fillSelect(id, key, labels) {
+    var counts = {};
+    jobs.forEach(function (j) { counts[j[key]] = (counts[j[key]] || 0) + 1; });
+    Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = (labels[k] || k) + ' (' + counts[k] + ')'; $(id).appendChild(o);
+    });
+  }
 
-        function filterJobs() {
-            const searchText = document.getElementById('searchBox').value.toLowerCase();
-            const country = document.getElementById('countryFilter').value;
-            const type = document.getElementById('typeFilter').value;
-
-            filteredJobs = jobs.filter(job => {
-                const matchesSearch = !searchText ||
-                    job.jobTitle.toLowerCase().includes(searchText) ||
-                    job.company.toLowerCase().includes(searchText) ||
-                    job.location.toLowerCase().includes(searchText);
-
-                const matchesCountry = !country || job.country === country;
-                const matchesType = !type || job.type === type;
-
-                return matchesSearch && matchesCountry && matchesType;
-            });
-
-            renderJobs();
-        }
-
-        function clearFilters() {
-            document.getElementById('searchBox').value = '';
-            document.getElementById('countryFilter').value = '';
-            document.getElementById('typeFilter').value = '';
-            filteredJobs = [...jobs];
-            renderJobs();
-        }
-
-        function renderJobs() {
-            const container = document.getElementById('jobsContainer');
-
-            if (filteredJobs.length === 0) {
-                container.innerHTML = `<div class="no-results"><p>❌ لا توجد وظائف تطابق معايير البحث</p></div>`;
-                return;
-            }
-
-            let html = `<div class="search-info">✅ وجدنا ${filteredJobs.length} وظيفة</div>`;
-            filteredJobs.forEach((job, index) => {
-                html += createJobCardHTML(job, index);
-            });
-            container.innerHTML = html;
-
-            // Add event listeners
-            document.querySelectorAll('.job-header').forEach(header => {
-                header.addEventListener('click', (e) => toggleDetails(e.currentTarget));
-            });
-        }
-
-        function createJobCardHTML(job, index) {
-            const urgent = isUrgent(job.deadline);
-            const benefitsHtml = job.benefits && job.benefits.length > 0
-                ? `<div class="benefits">${job.benefits.map(b => `<span class="benefit-tag">${b}</span>`).join('')}</div>`
-                : '';
-
-            const applicableLink = job.applicationLink
-                ? `<a href="${job.applicationLink}" target="_blank" class="btn-apply">🌐 تقدم الآن</a>`
-                : '<button class="btn-apply" disabled>غير متاح</button>';
-
-            const cvLink = job.cv
-                ? `<a href="${job.cv}" download class="btn-cv">📄 تحميل CV</a>`
-                : '';
-
-            return `
-                <div class="job-card">
-                    <div class="job-header">
-                        <div class="job-info">
-                            <h3>${job.jobTitle}</h3>
-                            <p><strong>${job.company}</strong></p>
-                            <p>${job.location}, ${job.country}</p>
-                            <div class="job-badges">
-                                <span class="badge badge-country">${job.country}</span>
-                                <span class="badge badge-type">${job.type}</span>
-                                ${urgent ? '<span class="badge badge-urgent">⏰ Deadline Soon</span>' : ''}
-                            </div>
-                        </div>
-                        <div class="toggle-icon">▼</div>
-                    </div>
-                    <div class="job-details">
-                        ${job.notes ? `<div class="detail-row"><div class="detail-label">ملاحظات</div><div class="detail-value">${job.notes}</div></div>` : ''}
-                        <div class="detail-row">
-                            <div class="detail-label">تاريخ النشر</div>
-                            <div class="detail-value">${job.deadline || 'غير محدد'}</div>
-                            ${urgent ? '<div class="deadline-warning">⚠️ آخر يوم قريب جداً!</div>' : ''}
-                        </div>
-                        ${job.email ? `<div class="detail-row"><div class="detail-label">البريد الإلكتروني</div><div class="detail-value"><a href="mailto:${job.email}">${job.email}</a></div></div>` : ''}
-                        <div class="detail-row">
-                            <div class="detail-label">السيرة الذاتية</div>
-                            <div class="detail-value">${job.cv || 'غير محددة'}</div>
-                        </div>
-                        ${job.source ? `<div class="detail-row"><div class="detail-label">المصدر</div><div class="detail-value">${job.source}</div></div>` : ''}
-                        ${benefitsHtml ? `<div class="detail-row"><div class="detail-label">المزايا</div><div class="detail-value">${benefitsHtml}</div></div>` : ''}
-                        <div class="action-buttons">
-                            ${cvLink}
-                            ${applicableLink}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function toggleDetails(header) {
-            const card = header.parentElement;
-            const details = card.querySelector('.job-details');
-
-            // Close all other details
-            document.querySelectorAll('.job-card').forEach(c => {
-                if (c !== card) {
-                    const d = c.querySelector('.job-details');
-                    if (d) d.classList.remove('show');
-                }
-            });
-
-            details.classList.toggle('show');
-        }
-
-        // Event listeners
-        document.addEventListener('DOMContentLoaded', () => {
-            loadJobsData();
-
-            document.getElementById('searchBox').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') filterJobs();
-            });
-        });
-    </script>
+  load();
+  fetch('jobs_salmi_oualid.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    jobs = d;
+    fillSelect('country', 'country', COUNTRY_AR); fillSelect('type', 'type', TYPE_AR);
+    var seen = jobs.reduce(function (m, j) { return j.seen > m ? j.seen : m; }, '');
+    $('foot').textContent = jobs.length + ' وظيفة' + (seen ? ' · آخر تحديث للقائمة: ' + fmt(seen) : '') + ' · علامات «تم التقديم» تُحفظ على هذا الجهاز فقط';
+    render();
+  }).catch(function () {
+    $('list').innerHTML = '<div class="empty">تعذّر تحميل قائمة الوظائف. حدّث الصفحة وحاول مرة ثانية.</div>';
+  });
+})();
+</script>
 </body>
 </html>
