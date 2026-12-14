@@ -47,6 +47,7 @@ header p{opacity:.92;font-size:.95rem;margin-top:2px}
 .b-new7{background:var(--amber-soft);color:var(--amber)}
 .b-close{background:var(--amber-soft);color:var(--amber)}
 .b-closed{background:var(--grey-soft);color:#777}
+.b-tag{background:var(--green);color:#fff}
 .b-done{background:var(--green-soft);color:var(--green)}
 
 .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -163,6 +164,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
     var closed = left !== null && left < 0;
     var b = '<span class="badge b-country">' + esc(COUNTRY_AR[j.country] || j.country) + '</span>' +
             '<span class="badge b-type">' + esc(TYPE_AR[j.type] || j.type) + '</span>';
+    if (j.tag) b += '<span class="badge b-tag">' + esc(j.tag) + '</span>';
     if (done) b += '<span class="badge b-done">قُدّم ' + esc(fmt(applied[j.jobID])) + '</span>';
     if (j.posted) {
       var a = age(j.posted), when = a === 0 ? 'نُشرت اليوم' : a === 1 ? 'نُشرت أمس' : 'نُشرت قبل ' + days(a);
