@@ -57,6 +57,22 @@ header p{opacity:.92;font-size:.95rem;margin-top:2px}
 .btn-done{background:var(--green);color:#fff}
 .btn-undo{background:var(--card);color:var(--ink);border-color:var(--line)}
 .btn small{font-weight:600;opacity:.85}
+.btn-kit{grid-column:1/-1;background:var(--brand-soft);color:var(--brand-dark);border-color:#d9d2f5}
+.kit{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfaff}
+.kit-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.kit-top b{font-size:.9rem}
+.kit-lang{display:flex;gap:6px}
+.kit-lang button{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.kit-lang button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.kit-subj{font-size:.85rem;color:var(--muted);margin-bottom:6px;overflow-wrap:anywhere}
+.kit-subj bdi{display:block;direction:ltr;text-align:left;color:var(--ink)}
+.kit-text{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;max-height:300px;overflow:auto}
+.kit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.kit-actions .btn-copy{background:var(--brand);color:#fff}
+.kit-actions .btn-mail{background:var(--blue-soft);color:var(--blue);border-color:#c9dcf7}
+.kit-actions .btn-share{grid-column:1/-1;background:var(--green-soft);color:var(--green);border-color:#bfe3c8}
+.kit-steps{margin:8px 0 0;padding-inline-start:18px;font-size:.85rem;color:var(--muted)}
+.kit-steps li{margin:2px 0}
 
 details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 summary{cursor:pointer;color:var(--brand-dark);font-weight:700;font-size:.9rem;padding:4px 0}
@@ -182,6 +198,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
     if (url) act += '<a class="btn btn-apply" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (isSearch ? 'ابحث عنها في LinkedIn' : 'قدّم الآن') + '</a>';
     act += done ? '<button type="button" class="btn btn-undo" data-undo="' + j.jobID + '">تراجع — لم أقدّم بعد</button>'
                 : '<button type="button" class="btn btn-done" data-done="' + j.jobID + '">تم التقديم ✓</button>';
+    act += '<button type="button" class="btn btn-kit" data-kit="' + j.jobID + '" aria-expanded="false">رسالة التقديم الجاهزة</button>';
     var dl = '';
     if (j.notes && j.notes !== '—') dl += '<dt>ملاحظات</dt><dd>' + rich(j.notes) + '</dd>';
     if (j.benefits && j.benefits.length) dl += '<dt>المزايا</dt><dd>' + j.benefits.map(esc).join(' · ') + '</dd>';
@@ -192,7 +209,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
     dl += '<dt>السيفي</dt><dd>' + esc(j.cv) + '</dd>';
     return '<article class="card' + (n1 ? ' is-new1' : n7 ? ' is-new7' : '') + (closed ? ' is-closed' : '') + '">' +
       '<h2>' + esc(j.jobTitle) + '</h2><div class="co">' + esc(j.company) + '</div><div class="loc">' + esc(j.location) + '</div>' +
-      '<div class="badges">' + b + '</div><div class="actions">' + act + '</div>' +
+      '<div class="badges">' + b + '</div><div class="actions">' + act + '</div><div class="kit" id="kit-' + j.jobID + '" hidden></div>' +
       '<details><summary>التفاصيل</summary><dl class="dl">' + dl + '</dl></details></article>';
   }
 
@@ -214,6 +231,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
 
   function toast(msg, action) {
     lastAction = action; $('toast-msg').textContent = msg; $('toast').hidden = false;
+    $('toast-undo').hidden = !action;
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; }, 6000);
   }
   function setApplied(id, on) {
@@ -233,6 +251,97 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
     var id = +(el.dataset.done || el.dataset.undo), on = !!el.dataset.done;
     setApplied(id, on);
     toast(on ? 'انتقلت الوظيفة إلى «تم التقديم»' : 'رجعت الوظيفة إلى «لم أقدّم بعد»', {id: id, on: on});
+  });
+
+  // ---- ready application message (English / French), built from the CV
+  var ME = {name: 'Salmi Oualid', phone: '+212 698-047881', email: 'salmioualid4@gmail.com'};
+  var C_EN = {UAE:'the United Arab Emirates',Qatar:'Qatar','Saudi Arabia':'Saudi Arabia',Bahrain:'Bahrain',Oman:'Oman',Kuwait:'Kuwait',Canada:'Canada',Australia:'Australia',Sweden:'Sweden','Hong Kong':'Hong Kong',France:'France',Spain:'Spain',Greece:'Greece',Malta:'Malta',Luxembourg:'Luxembourg',Germany:'Germany',Portugal:'Portugal',Monaco:'Monaco',Belgium:'Belgium',Cyprus:'Cyprus',Netherlands:'the Netherlands',Italy:'Italy',Croatia:'Croatia',Austria:'Austria',Switzerland:'Switzerland'};
+  var C_FR = {UAE:'aux Émirats arabes unis',Qatar:'au Qatar','Saudi Arabia':'en Arabie saoudite',Bahrain:'à Bahreïn',Oman:'à Oman',Kuwait:'au Koweït',Canada:'au Canada',Australia:'en Australie',Sweden:'en Suède','Hong Kong':'à Hong Kong',France:'en France',Spain:'en Espagne',Greece:'en Grèce',Malta:'à Malte',Luxembourg:'au Luxembourg',Germany:'en Allemagne',Portugal:'au Portugal',Monaco:'à Monaco',Belgium:'en Belgique',Cyprus:'à Chypre',Netherlands:'aux Pays-Bas',Italy:'en Italie',Croatia:'en Croatie',Austria:'en Autriche',Switzerland:'en Suisse'};
+  var GULF = {UAE:1,Qatar:1,'Saudi Arabia':1,Bahrain:1,Oman:1,Kuwait:1};
+  var FR_COUNTRY = {France:1,Belgium:1,Luxembourg:1,Monaco:1,Switzerland:1};
+  var kitLang = {};
+  function latin(s) { s = String(s || '').trim(); return s && !/[؀-ۿ]/.test(s) ? s : ''; }
+  function defaultLang(j) { return FR_COUNTRY[j.country] || (j.country === 'Canada' && /,\s*QC\b/.test(j.location || '')) ? 'fr' : 'en'; }
+  function letter(j, lang) {
+    var fr = lang === 'fr', title = latin(j.jobTitle) || (fr ? 'serveur' : 'Waiter'), co = latin(j.company);
+    var desk = /front desk|front office|guest service|reception|r[ée]ception|night audit|concierge/i.test(title);
+    var quebec = j.country === 'Canada' && /,\s*QC\b/.test(j.location || '');
+    var p = [];
+    if (fr) {
+      p.push('Madame, Monsieur,');
+      p.push('Je vous adresse ma candidature au poste de ' + title + (co ? ' chez ' + co : '') + '.');
+      p.push('Je travaille actuellement comme serveur piscine au Fairmont Taghazout Bay, au Maroc. Auparavant, j\'ai été serveur au Hilton Calypso Beach Club et au restaurant World of Waves. Au quotidien, j\'accueille les clients, je prends les commandes, je sers les plats et les boissons et je garde mon rang propre et organisé, y compris pendant les services chargés.');
+      if (desk) p.push('Mon expérience est en restauration, mais c\'est un travail en contact direct avec la clientèle tous les jours : accueil, demandes des clients et encaissement. J\'ai aussi travaillé comme caissier, avec une gestion rigoureuse des paiements.');
+      p.push('Je parle arabe (langue maternelle) et français (niveau avancé), et j\'ai un niveau intermédiaire en anglais. Je suis titulaire d\'une licence en gestion (Université Ibn Zohr, 2025).');
+      if (j.country === 'Cruise/Ship') p.push('Je suis prêt à passer la formation STCW et la visite médicale des gens de mer dès réception d\'une offre, et je suis disponible pour des contrats longs.');
+      else if (j.country === 'Canada') p.push('Je réside au Maroc et j\'aurai besoin d\'un permis de travail.' + (j.tag ? ' J\'ai noté que ce poste est ouvert aux travailleurs étrangers (EIMT), et je suis prêt à commencer les démarches dès votre accord.' : quebec ? '' : ' Étant francophone, je pourrais être admissible au permis Mobilité francophone, qui ne demande pas d\'EIMT.'));
+      else p.push('Je réside à Agadir, au Maroc. Je suis prêt à m\'installer ' + (C_FR[j.country] || 'à l\'étranger') + ' et j\'aurai besoin d\'un visa de travail.');
+      p.push('Vous trouverez mon CV en pièce jointe. Je suis disponible pour un entretien vidéo à tout moment.');
+      p.push('Cordialement,\n' + ME.name + '\n' + ME.phone + '\n' + ME.email);
+      return {subject: 'Candidature – ' + title + ' – ' + ME.name, body: p.join('\n\n')};
+    }
+    p.push(co ? 'Dear ' + co + ' Hiring Team,' : 'Dear Hiring Team,');
+    p.push('I am writing to apply for the ' + title + ' position' + (co ? ' at ' + co : '') + '.');
+    p.push('I currently work as a Pool Waiter at Fairmont Taghazout Bay in Morocco. Before that, I was a waiter at Hilton Calypso Beach Club and at the World of Waves restaurant. Every day I welcome guests, take orders, serve food and drinks, and keep my section clean and organised, including during busy service.');
+    if (desk) p.push('My experience is in food and beverage service, but it is guest-facing work every day: welcoming guests, handling their requests and taking payments. I have also worked as a cashier, where I handled payments accurately.');
+    p.push('I speak Arabic (native) and French (advanced), and I have intermediate English. I hold a Bachelor\'s degree in Management (Ibn Zohr University, 2025).');
+    if (j.country === 'Cruise/Ship') p.push('I am ready to complete the STCW Basic Safety Training and the seafarer medical as soon as I receive an offer, and I am available for long contracts.');
+    else if (j.country === 'Canada') p.push('I am based in Morocco and I will need a work permit.' + (j.tag ? ' I understand this position is open to foreign workers through an LMIA, and I am ready to start the process as soon as you confirm.' : quebec ? '' : ' As a French speaker, I may qualify for the Francophone Mobility work permit, which does not require an LMIA.'));
+    else if (GULF[j.country]) p.push('I am based in Agadir, Morocco. I am ready to relocate to ' + C_EN[j.country] + ' and I will need visa sponsorship.');
+    else p.push('I am based in Agadir, Morocco. I am ready to relocate to ' + (C_EN[j.country] || 'your country') + ' and I will need a work visa.');
+    p.push('My CV is attached. I am available for a video interview at any time.');
+    p.push('Kind regards,\n' + ME.name + '\n' + ME.phone + '\n' + ME.email);
+    return {subject: 'Application – ' + title + ' – ' + ME.name, body: p.join('\n\n')};
+  }
+  function jobById(id) { for (var i = 0; i < jobs.length; i++) if (jobs[i].jobID === id) return jobs[i]; return null; }
+  function mailHref(j, L) {
+    var to = j.email && /^[^\s@<>"?&]+@[^\s@<>"?&]+$/.test(j.email) ? j.email : '';
+    return 'mailto:' + to + '?subject=' + encodeURIComponent(L.subject) + '&body=' + encodeURIComponent(L.body.replace(/\n/g, '\r\n'));
+  }
+  function kitHtml(j) {
+    var lang = kitLang[j.jobID] || defaultLang(j), L = letter(j, lang);
+    var canShare = !!(navigator.share && navigator.canShare) && /^CV_Salmi_Oualid_[A-Za-z]+\.docx$/.test(j.cv || '');
+    return '<div class="kit-top"><b>رسالة التقديم</b><div class="kit-lang">' +
+      '<button type="button" data-kit-lang="en" data-id="' + j.jobID + '" aria-pressed="' + (lang === 'en') + '">English</button>' +
+      '<button type="button" data-kit-lang="fr" data-id="' + j.jobID + '" aria-pressed="' + (lang === 'fr') + '">Français</button></div></div>' +
+      '<div class="kit-subj">عنوان الإيميل:<bdi>' + esc(L.subject) + '</bdi></div>' +
+      '<pre class="kit-text" lang="' + lang + '">' + esc(L.body) + '</pre>' +
+      '<div class="kit-actions"><button type="button" class="btn btn-copy" data-kit-copy="' + j.jobID + '">نسخ الرسالة</button>' +
+      '<a class="btn btn-mail" href="' + esc(mailHref(j, L)) + '">فتح إيميل جاهز</a>' +
+      (canShare ? '<button type="button" class="btn btn-share" data-kit-share="' + j.jobID + '">إرسال الرسالة مع السيفي</button>' : '') + '</div>' +
+      '<ol class="kit-steps"><li>راجع الرسالة وتأكد أنها تناسب الإعلان.</li><li>في نموذج التقديم: انسخها والصقها في خانة الرسالة.</li><li>بالإيميل: اكتب عنوان صاحب العمل' + (j.email ? '' : ' من الإعلان') + ' وأرفق السيفي قبل الإرسال.</li></ol>';
+  }
+  function copyText(t) {
+    var legacy = function () { return new Promise(function (ok, no) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } finally { document.body.removeChild(ta); }
+    }); };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(legacy);
+    return legacy();
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-kit],[data-kit-lang],[data-kit-copy],[data-kit-share]');
+    if (!el) return;
+    var id = +(el.dataset.kit || el.dataset.id || el.dataset.kitCopy || el.dataset.kitShare), j = jobById(id), box = $('kit-' + id);
+    if (!j || !box) return;
+    if (el.dataset.kit) {
+      var open = box.hidden; box.hidden = !open; el.setAttribute('aria-expanded', String(open));
+      if (open) box.innerHTML = kitHtml(j);
+      return;
+    }
+    if (el.dataset.kitLang) { kitLang[id] = el.dataset.kitLang; box.innerHTML = kitHtml(j); return; }
+    var L = letter(j, kitLang[id] || defaultLang(j));
+    if (el.dataset.kitCopy) {
+      copyText(L.body).then(function () { toast('انتسخت الرسالة. الصقها في نموذج التقديم أو في الإيميل.'); },
+                            function () { toast('ما انتسخت تلقائياً. حدّد النص وانسخه يدوياً.'); });
+      return;
+    }
+    fetch(j.cv).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var file = new File([b], j.cv, {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      if (!navigator.canShare({files: [file]})) throw new Error('share');
+      return navigator.share({files: [file], title: L.subject, text: L.body});
+    }).catch(function (err) { if (!err || err.name !== 'AbortError') toast('هذا المتصفح لا يدعم الإرسال مع الملف. انسخ الرسالة وحمّل السيفي.'); });
   });
   ['q', 'country', 'type'].forEach(function (id) { $(id).addEventListener('input', render); });
 
