@@ -162,6 +162,13 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
     } catch (e) { applied = {}; }
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(applied)); } catch (e) {} }
+  var UNSTORE = 'salmi_unapplied_v1', unapplied = {};
+  try { unapplied = JSON.parse(localStorage.getItem(UNSTORE) || '{}') || {}; } catch (e) { unapplied = {}; }
+  function mergeRecorded() {
+    jobs.forEach(function (j) {
+      if (j.appliedOn && applied[j.jobID] === undefined && !unapplied[j.jobID]) applied[j.jobID] = j.appliedOn;
+    });
+  }
 
   function isNew(j, n) { return !!j.posted && age(j.posted) >= 0 && age(j.posted) <= n; }
   function inTab(j, t) {
@@ -235,7 +242,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; }, 6000);
   }
   function setApplied(id, on) {
-    if (on) applied[id] = todayIso(); else delete applied[id];
+    if (on) { applied[id] = todayIso(); delete unapplied[id]; } else { delete applied[id]; unapplied[id] = 1; }
+    try { localStorage.setItem(UNSTORE, JSON.stringify(unapplied)); } catch (e) {}
     save(); render();
   }
 
@@ -355,7 +363,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
 
   load();
   fetch('jobs_salmi_oualid.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-    jobs = d;
+    jobs = d; mergeRecorded();
     fillSelect('country', 'country', COUNTRY_AR); fillSelect('type', 'type', TYPE_AR);
     var seen = jobs.reduce(function (m, j) { return j.seen > m ? j.seen : m; }, '');
     $('foot').textContent = jobs.length + ' وظيفة' + (seen ? ' · آخر تحديث للقائمة: ' + fmt(seen) : '') + ' · علامات «تم التقديم» تُحفظ على هذا الجهاز فقط';
